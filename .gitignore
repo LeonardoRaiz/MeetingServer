@@ -1,0 +1,10 @@
+*.sln.DotSettings.user
+*.suo
+.vs/
+.vscode/
+**/[Oo]bj/
+**/[Bb]in/
+secrets.json
+*.json.user
+.DS_Store
+Thumbs.db
