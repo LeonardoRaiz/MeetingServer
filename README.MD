@@ -48,3 +48,27 @@ A arquitetura foi pensada para ser escalável, testável e de fácil manutençã
 * **DTOs (Data Transfer Objects)**: Separação estrita entre os Modelos de Domínio (banco) e os dados expostos na API. Isso evita exposição acidental de dados sensíveis e permite validação específica ([Required], etc.) para entrada de dados.
 * **AutoMapper**: Reduz o código repetitivo (boilerplate) de conversão entre Entidades e DTOs.
 * **Injeção de Dependência (DI)**: Recurso nativo do .NET utilizado extensivamente para gerir o ciclo de vida dos serviços.
+---
+##  Documentação das Rotas (Resumo)
+
+*Todos os endpoints (exceto Auth) requerem cabeçalho `Authorization: Bearer <token>`.*
+
+### Autenticação (`/api/auth`)
+* `POST /registrar`: Cria um novo utilizador.
+* `POST /login`: Autentica e retorna o Token JWT.
+
+### Salas (`/api/salas`)
+* `GET /`: Retorna a lista de todas as salas disponíveis para reserva.
+
+### Reservas (`/api/reservas`)
+* `GET /`: Lista todas as reservas.
+* `GET /{id}`: Detalhes de uma reserva.
+* `POST /`: Cria nova reserva (Valida conflito de horário).
+* `PUT /{id}`: Atualiza reserva (Valida conflito de horário).
+* `DELETE /{id}`: Remove uma reserva.
+
+---
+## Outras Informações
+* **Validação de Conflito**: A regra de negócio crítica (impedir duas reservas na mesma sala e horário) foi implementada no nível do Repositório, utilizando lógica de sobreposição de datas (`StartA < EndB && EndA > StartB`).
+
+* **Política de CORS**: A API está configurada para aceitar requisições do Front-end rodando em http://localhost:5173.
